@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Здоровая Вода — Доставка воды 19 литров | Свежая вода с доставкой на дом</title>
+    <meta name="description" content="Закажите доставку чистой питьевой воды 19 литров от Здоровая Вода. Быстрая доставка, выгодные цены, скидки за количество.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="container header__container">
+            <a href="#" class="header__logo">
+                <span class="header__logo-icon">💧</span>
+                <span class="header__logo-text">Здоровая Вода</span>
+            </a>
+            <nav class="header__nav">
+                <a href="#gallery" class="header__link">Сертификаты</a>
+                <a href="#how-to-order" class="header__link">Как заказать</a>
+                <a href="#faq" class="header__link">Вопросы</a>
+                <a href="#contacts" class="header__link">Контакты</a>
+            </nav>
+            <a href="tel:+79991234567" class="header__phone">
+                <svg class="header__phone-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                </svg>
+                +7 (999) 123-45-67
+            </a>
+            <button class="header__burger" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu">
+        <div class="mobile-menu__overlay"></div>
+        <div class="mobile-menu__content">
+            <button class="mobile-menu__close" aria-label="Закрыть меню">&times;</button>
+            <nav class="mobile-menu__nav">
+                <a href="#gallery" class="mobile-menu__link">Сертификаты</a>
+                <a href="#how-to-order" class="mobile-menu__link">Как заказать</a>
+                <a href="#faq" class="mobile-menu__link">Вопросы</a>
+                <a href="#contacts" class="mobile-menu__link">Контакты</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Основная секция -->
+    <section class="hero">
+        <div class="container hero__container">
+            <div class="hero__content">
+                <h1 class="hero__title">
+                    Доставка воды <span class="hero__title-accent">19 литров</span>
+                    <br>с доставкой на дом
+                </h1>
+                <p class="hero__subtitle">
+                    Чистая артезианская вода с доставкой прямо к вашей двери. 
+                    Выгодные цены и скидки за количество!
+                </p>
+                
+                <!-- Слайдер бутылей -->
+                <div class="bottle-slider bottle-slider--single">
+                    <div class="bottle-slider__track">
+                        <div class="bottle-slider__slides">
+                            <div class="bottle-slider__slide active">
+                                <div class="bottle-slider__image bottle-3d-container">
+                                    <img src="icons/water.png" alt="Бутыль воды 19 литров" class="bottle-3d-image" onerror="this.style.display='none';">
+                                </div>
+                                <p class="bottle-slider__desc">Бутыль 19 литров</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Счётчик бутылей -->
+                <div class="bottle-counter">
+                    <span class="bottle-counter__label">Количество бутылей:</span>
+                    <div class="bottle-counter__controls">
+                        <button class="bottle-counter__btn bottle-counter__btn--minus" aria-label="Уменьшить">−</button>
+                        <span class="bottle-counter__value" id="bottleCount">1</span>
+                        <button class="bottle-counter__btn bottle-counter__btn--plus" aria-label="Увеличить">+</button>
+                    </div>
+                    <span class="bottle-counter__total">
+                        Итого: <span id="totalPrice">250</span> ₽
+                    </span>
+                </div>
+            </div>
+
+            <!-- Лид-форма -->
+            <div class="hero__form-wrapper">
+                <div class="order-form">
+                    <div class="order-form__header">
+                        <h2 class="order-form__title">Заказать воду</h2>
+                        <p class="order-form__subtitle">Оставьте заявку и мы перезвоним в течение 5 минут</p>
+                    </div>
+                    
+                    <!-- Телефон с эффектом тряски -->
+                    <div class="order-form__phone-visual" id="phoneVisual">
+                        <img src="icons/form_phone-min.png" alt="Телефон" class="order-form__phone-image" onerror="this.style.display='none'; document.querySelector('.order-form__phone-fallback').style.display='flex';">
+                        <div class="order-form__phone-fallback">
+                            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="phoneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#4fc3f7;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#0288d1;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <rect x="25" y="10" width="70" height="90" rx="10" fill="url(#phoneGrad)"/>
+                                <circle cx="45" cy="45" r="5" fill="#fff" opacity="0.6"/>
+                                <circle cx="60" cy="45" r="5" fill="#fff" opacity="0.6"/>
+                                <circle cx="75" cy="45" r="5" fill="#fff" opacity="0.6"/>
+                                <circle cx="45" cy="65" r="5" fill="#fff" opacity="0.6"/>
+                                <circle cx="60" cy="65" r="5" fill="#fff" opacity="0.6"/>
+                                <circle cx="75" cy="65" r="5" fill="#fff" opacity="0.6"/>
+                                <circle cx="60" cy="85" r="8" fill="#fff" opacity="0.4"/>
+                            </svg>
+                        </div>
+                        <div class="order-form__phone-number" id="phoneNumberDisplay">
+                            +7 (___) ___-__-__
+                        </div>
+                    </div>
+
+                    <form class="order-form__form" id="orderForm">
+                        <div class="order-form__group">
+                            <input type="text" class="order-form__input" id="name" name="name" placeholder=" " required>
+                            <label for="name" class="order-form__label">Ваше имя</label>
+                        </div>
+                        
+                        <div class="order-form__group">
+                            <input type="tel" class="order-form__input order-form__input--phone" id="phone" name="phone" placeholder=" " required>
+                            <label for="phone" class="order-form__label">Номер телефона</label>
+                            <div class="order-form__phone-hint">Начните вводить номер</div>
+                        </div>
+                        
+                        <div class="order-form__group">
+                            <input type="text" class="order-form__input" id="address" name="address" placeholder=" " required>
+                            <label for="address" class="order-form__label">Адрес доставки</label>
+                            <div class="address-suggestions" id="addressSuggestions"></div>
+                        </div>
+
+                        <div class="order-form__bottles-info">
+                            <span>Бутылей: <strong id="formBottleCount">1</strong> шт.</span>
+                            <span>Тип: <strong id="formBottleType">Классическая</strong></span>
+                        </div>
+                        
+                        <button type="submit" class="order-form__submit">
+                            <span>Заказать доставку</span>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                        </button>
+                        
+                        <p class="order-form__privacy">
+                            Нажимая кнопку, вы соглашаетесь с 
+                            <a href="#" class="order-form__link">политикой конфиденциальности</a>
+                        </p>
+                    </form>
+
+                    <div class="order-form__benefits">
+                        <div class="order-form__benefit">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                            <span>Бесплатная доставка от 3 бутылей</span>
+                        </div>
+                        <div class="order-form__benefit">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                            <span>Скидка 10% на первый заказ</span>
+                        </div>
+                        <div class="order-form__benefit">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                            <span>Гарантия качества</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Декоративные элементы -->
+        <div class="hero__decoration hero__decoration--1"></div>
+        <div class="hero__decoration hero__decoration--2"></div>
+        <div class="hero__decoration hero__decoration--3"></div>
+    </section>
+
+    <!-- Галерея сертификатов -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Наши сертификаты</h2>
+            <p class="section-subtitle">Вся продукция сертифицирована и соответствует ГОСТ</p>
+            
+            <div class="certificates-grid">
+                <div class="certificate-card">
+                    <div class="certificate-card__image">
+                        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="20" y="20" width="260" height="360" fill="#fff8e1" stroke="#ffc107" stroke-width="3"/>
+                            <rect x="30" y="30" width="240" height="340" fill="none" stroke="#ffc107" stroke-width="1"/>
+                            <circle cx="150" cy="100" r="40" fill="#ffc107" opacity="0.3"/>
+                            <text x="150" y="105" text-anchor="middle" fill="#f57f17" font-size="24" font-weight="bold">ГОСТ</text>
+                            <text x="150" y="180" text-anchor="middle" fill="#333" font-size="16" font-weight="bold">СЕРТИФИКАТ</text>
+                            <text x="150" y="210" text-anchor="middle" fill="#666" font-size="12">СООТВЕТСТВИЯ</text>
+                            <text x="150" y="260" text-anchor="middle" fill="#333" font-size="14">№ RU.12345.67.89.0001</text>
+                            <text x="150" y="320" text-anchor="middle" fill="#666" font-size="10">Действителен до 31.12.2026</text>
+                        </svg>
+                    </div>
+                    <p class="certificate-card__title">Сертификат ГОСТ</p>
+                </div>
+                
+                <div class="certificate-card">
+                    <div class="certificate-card__image">
+                        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="20" y="20" width="260" height="360" fill="#e8f5e9" stroke="#4caf50" stroke-width="3"/>
+                            <rect x="30" y="30" width="240" height="340" fill="none" stroke="#4caf50" stroke-width="1"/>
+                            <circle cx="150" cy="100" r="40" fill="#4caf50" opacity="0.3"/>
+                            <text x="150" y="105" text-anchor="middle" fill="#1b5e20" font-size="20" font-weight="bold">ISO</text>
+                            <text x="150" y="180" text-anchor="middle" fill="#333" font-size="16" font-weight="bold">СЕРТИФИКАТ</text>
+                            <text x="150" y="210" text-anchor="middle" fill="#666" font-size="12">ISO 9001:2015</text>
+                            <text x="150" y="260" text-anchor="middle" fill="#333" font-size="14">№ RU.98765.43.21.0002</text>
+                            <text x="150" y="320" text-anchor="middle" fill="#666" font-size="10">Действителен до 31.12.2026</text>
+                        </svg>
+                    </div>
+                    <p class="certificate-card__title">ISO 9001:2015</p>
+                </div>
+                
+                <div class="certificate-card">
+                    <div class="certificate-card__image">
+                        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="20" y="20" width="260" height="360" fill="#e3f2fd" stroke="#2196f3" stroke-width="3"/>
+                            <rect x="30" y="30" width="240" height="340" fill="none" stroke="#2196f3" stroke-width="1"/>
+                            <circle cx="150" cy="100" r="40" fill="#2196f3" opacity="0.3"/>
+                            <text x="150" y="105" text-anchor="middle" fill="#0d47a1" font-size="18" font-weight="bold">СЭС</text>
+                            <text x="150" y="180" text-anchor="middle" fill="#333" font-size="16" font-weight="bold">ЗАКЛЮЧЕНИЕ</text>
+                            <text x="150" y="210" text-anchor="middle" fill="#666" font-size="12">РОСТЕСТ</text>
+                            <text x="150" y="260" text-anchor="middle" fill="#333" font-size="14">№ 77.99.23.3.У.12345.12.25</text>
+                            <text x="150" y="320" text-anchor="middle" fill="#666" font-size="10">Действителен до 31.12.2026</text>
+                        </svg>
+                    </div>
+                    <p class="certificate-card__title">Заключение СЭС</p>
+                </div>
+                
+                <div class="certificate-card">
+                    <div class="certificate-card__image">
+                        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="20" y="20" width="260" height="360" fill="#fce4ec" stroke="#e91e63" stroke-width="3"/>
+                            <rect x="30" y="30" width="240" height="340" fill="none" stroke="#e91e63" stroke-width="1"/>
+                            <circle cx="150" cy="100" r="40" fill="#e91e63" opacity="0.3"/>
+                            <text x="150" y="105" text-anchor="middle" fill="#880e4f" font-size="20" font-weight="bold">ECO</text>
+                            <text x="150" y="180" text-anchor="middle" fill="#333" font-size="16" font-weight="bold">ЭКО</text>
+                            <text x="150" y="210" text-anchor="middle" fill="#666" font-size="12">СЕРТИФИКАТ</text>
+                            <text x="150" y="260" text-anchor="middle" fill="#333" font-size="14">№ RU.11223.44.55.0004</text>
+                            <text x="150" y="320" text-anchor="middle" fill="#666" font-size="10">Действителен до 31.12.2026</text>
+                        </svg>
+                    </div>
+                    <p class="certificate-card__title">Эко-сертификат</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как сделать заказ -->
+    <section class="how-to-order" id="how-to-order">
+        <div class="container">
+            <h2 class="section-title">Как сделать заказ</h2>
+            <p class="section-subtitle">Всего 4 простых шага к чистой воде в вашем доме</p>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-card__number">1</div>
+                    <div class="step-card__icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    </div>
+                    <h3 class="step-card__title">Оставьте заявку</h3>
+                    <p class="step-card__text">Заполните форму на сайте или позвоните нам по телефону</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-card__number">2</div>
+                    <div class="step-card__icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.11 0-1.99.89-1.99 2L2 22l6-6h12c1.11 0 2-.89 2-2V4c0-1.11-.89-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+                    </div>
+                    <h3 class="step-card__title">Подтверждение</h3>
+                    <p class="step-card__text">Менеджер свяжется с вами для уточнения деталей заказа</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-card__number">3</div>
+                    <div class="step-card__icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 18.5A1.5 1.5 0 0 0 19.5 17 1.5 1.5 0 0 0 18 15.5A1.5 1.5 0 0 0 16.5 17A1.5 1.5 0 0 0 18 18.5M19.5 9.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5S18 11.83 18 11A1.5 1.5 0 0 1 19.5 9.5M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5.5L14 2z"/></svg>
+                    </div>
+                    <h3 class="step-card__title">Доставка</h3>
+                    <p class="step-card__text">Курьер доставит воду в удобное для вас время</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-card__number">4</div>
+                    <div class="step-card__icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    </div>
+                    <h3 class="step-card__title">Готово!</h3>
+                    <p class="step-card__text">Наслаждайтесь чистой и вкусной водой</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Часто задаваемые вопросы -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="section-title">Часто задаваемые вопросы</h2>
+            <p class="section-subtitle">Ответы на популярные вопросы наших клиентов</p>
+            
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-item__header">
+                        <span class="faq-item__question">Сколько стоит доставка воды?</span>
+                        <span class="faq-item__icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-item__content">
+                        <p>Стоимость одной бутыли 19 литров — 250 рублей. При заказе от 3 бутылей доставка бесплатная. При заказе 1-2 бутылей стоимость доставки составляет 100 рублей.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-item__header">
+                        <span class="faq-item__question">Как быстро осуществляется доставка?</span>
+                        <span class="faq-item__icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-item__content">
+                        <p>Обычно доставка осуществляется в течение 2-4 часов после подтверждения заказа. При заказе в вечернее время доставка возможна на следующий день в удобное для вас время.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-item__header">
+                        <span class="faq-item__question">Нужно ли возвращать пустые бутыли?</span>
+                        <span class="faq-item__icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-item__content">
+                        <p>Да, мы работаем по обменному циклу. При получении новой бутыли вы отдаёте курьеру пустую. Если у вас нет пустой бутыли, стоимость залога за новую составляет 500 рублей.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-item__header">
+                        <span class="faq-item__question">Есть ли у вас скидки для постоянных клиентов?</span>
+                        <span class="faq-item__icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-item__content">
+                        <p>Да! При заказе от 5 бутылей — скидка 5%, от 10 бутылей — скидка 10%. Также мы предоставляем скидку 10% на первый заказ для новых клиентов.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-item__header">
+                        <span class="faq-item__question">В какое время работает доставка?</span>
+                        <span class="faq-item__icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-item__content">
+                        <p>Доставка осуществляется ежедневно с 8:00 до 22:00. Вы можете выбрать удобный для вас временной интервал при оформлении заказа.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-item__header">
+                        <span class="faq-item__question">Поднимаете ли вы воду на этаж?</span>
+                        <span class="faq-item__icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-item__content">
+                        <p>Да, наши курьеры бесплатно поднимут воду в квартиру. При наличии грузового лифта подъём осуществляется без дополнительной платы. Если грузового лифта нет, подъём на этаж оплачивается дополнительно — 10 рублей за этаж (но не более 100 рублей за заказ).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер с контактами и картой -->
+    <footer class="footer" id="contacts">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__info">
+                    <div class="footer__logo">
+                        <a href="#" class="footer__logo-link">
+                            <span class="footer__logo-icon">💧</span>
+                            <span class="footer__logo-text">Здоровая Вода</span>
+                        </a>
+                    </div>
+                    <p class="footer__description">
+                        Доставка чистой артезианской воды 19 литров с 2015 года. 
+                        Более 10 000 довольных клиентов.
+                    </p>
+                    
+                    <div class="footer__contacts">
+                        <div class="footer__contact">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                            <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+                        </div>
+                        <div class="footer__contact">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            <a href="mailto:info@aquadelivery.ru">info@aquadelivery.ru</a>
+                        </div>
+                        <div class="footer__contact">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            <span>г. Москва, ул. Водная, д. 19</span>
+                        </div>
+                        <div class="footer__contact">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                            <span>Ежедневно 8:00 - 22:00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="footer__socials">
+                        <a href="#" class="footer__social" aria-label="WhatsApp">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                        </a>
+                        <a href="#" class="footer__social" aria-label="Telegram">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                        </a>
+                        <a href="#" class="footer__social" aria-label="VK">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.073 2H8.937C5.108 2 2 5.108 2 8.927v6.136C2 18.892 5.108 22 8.927 22h6.136C18.892 22 22 18.892 22 15.073V8.927C22 5.108 18.892 2 15.073 2zM17.89 13.28c.15.15.32.29.43.47.1.16.14.35.14.54v.21c-.01.28-.09.55-.25.78-.17.24-.41.42-.69.51-.36.12-.75.16-1.13.12-.53-.06-1.05-.2-1.54-.42-.67-.3-1.3-.68-1.89-1.12-.28-.21-.54-.44-.8-.67-.14-.12-.27-.25-.42-.36-.28-.21-.6-.36-.95-.43-.26-.05-.53-.04-.79.03-.31.08-.58.26-.78.51-.17.21-.29.46-.35.73-.08.36-.09.74-.03 1.11.05.31.15.61.29.89.15.3.35.57.58.81.26.27.55.51.86.72.34.23.7.42 1.08.58.41.17.84.29 1.28.36.48.08.97.1 1.46.06.44-.04.87-.14 1.28-.3.37-.15.72-.35 1.04-.59.27-.2.52-.43.74-.68.18-.2.34-.42.47-.65.11-.19.2-.4.26-.61.05-.17.08-.35.09-.53 0-.14-.01-.28-.04-.42-.03-.13-.08-.25-.15-.37-.07-.11-.16-.21-.26-.3-.11-.09-.23-.17-.36-.23-.14-.07-.29-.12-.44-.15-.16-.03-.32-.05-.48-.04-.17 0-.34.02-.5.06-.17.04-.33.1-.48.18-.15.08-.29.18-.41.3-.12.11-.22.24-.3.38-.08.14-.14.29-.18.44-.04.16-.06.32-.06.49 0 .17.02.34.06.5.04.16.1.31.18.45.08.14.18.27.3.38.12.11.26.2.41.27.15.07.31.12.48.15.16.03.33.04.5.03.16-.01.32-.04.47-.09.15-.05.29-.12.42-.21.13-.09.24-.2.34-.32.1-.12.18-.25.24-.4.06-.14.1-.29.12-.45.02-.15.02-.31 0-.47-.02-.15-.06-.3-.12-.44-.06-.14-.14-.27-.24-.39-.1-.12-.21-.22-.34-.31-.13-.09-.27-.16-.42-.22-.15-.06-.31-.1-.47-.12-.17-.03-.34-.04-.51-.03-.17.01-.34.04-.5.09-.16.05-.31.12-.45.21-.14.09-.27.2-.38.32-.11.12-.21.26-.29.41-.08.15-.14.31-.18.48-.04.17-.06.34-.06.52 0 .18.02.35.06.52.04.17.1.33.18.48.08.15.18.29.29.42.11.13.24.24.38.33.14.09.29.16.45.22.16.05.33.09.5.11.17.02.34.02.51 0 .17-.02.33-.06.49-.12.16-.06.31-.14.45-.24.14-.1.26-.21.37-.34.11-.13.2-.27.28-.42.08-.15.14-.31.18-.48.04-.17.06-.34.06-.52 0-.18-.02-.35-.06-.52-.04-.17-.1-.33-.18-.48-.08-.15-.18-.29-.29-.42-.11-.13-.24-.24-.38-.33-.14-.09-.29-.16-.45-.22-.16-.05-.33-.09-.5-.11-.17-.02-.34-.02-.51 0z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer__map">
+                    <div class="footer__map-wrapper">
+                        <!-- Заглушка для карты -->
+                        <div class="map-placeholder">
+                            <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="400" height="300" fill="#e8f4f8"/>
+                                <g opacity="0.5">
+                                    <path d="M0 100 Q100 80 200 100 T400 100" stroke="#90caf9" stroke-width="2" fill="none"/>
+                                    <path d="M0 150 Q100 130 200 150 T400 150" stroke="#90caf9" stroke-width="2" fill="none"/>
+                                    <path d="M0 200 Q100 180 200 200 T400 200" stroke="#90caf9" stroke-width="2" fill="none"/>
+                                    <path d="M100 0 Q120 100 100 200" stroke="#90caf9" stroke-width="2" fill="none"/>
+                                    <path d="M200 0 Q220 100 200 200" stroke="#90caf9" stroke-width="2" fill="none"/>
+                                    <path d="M300 0 Q320 100 300 200" stroke="#90caf9" stroke-width="2" fill="none"/>
+                                </g>
+                                <circle cx="200" cy="150" r="15" fill="#f44336" opacity="0.7"/>
+                                <circle cx="200" cy="150" r="8" fill="#f44336"/>
+                                <text x="200" y="190" text-anchor="middle" fill="#333" font-size="14" font-weight="bold">г. Москва, ул. Водная, д. 19</text>
+                                <text x="200" y="260" text-anchor="middle" fill="#666" font-size="12">Здесь будет интерактивная карта</text>
+                            </svg>
+                        </div>
+                        <!-- Для реальной карты Яндекс раскомментируйте и настройте:
+                        <div id="map" style="width: 100%; height: 100%;"></div>
+                        -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer__bottom">
+                <p>&copy; 2026 Здоровая Вода. Все права защищены.</p>
+                <div class="footer__links">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Договор оферты</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно успешной заявки -->
+    <div class="modal" id="successModal">
+        <div class="modal__overlay"></div>
+        <div class="modal__content">
+            <button class="modal__close" aria-label="Закрыть">&times;</button>
+            <div class="modal__icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <h3 class="modal__title">Заявка отправлена!</h3>
+            <p class="modal__text">Спасибо за ваш заказ! Наш менеджер свяжется с вами в течение 5 минут для подтверждения.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

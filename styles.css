@@ -1,0 +1,1745 @@
+/* ========================================
+   Переменные и сброс стилей
+======================================== */
+:root {
+    --color-primary: #0288d1;
+    --color-primary-dark: #01579b;
+    --color-primary-light: #4fc3f7;
+    --color-secondary: #26a69a;
+    --color-accent: #ff7043;
+    --color-text: #333333;
+    --color-text-light: #666666;
+    --color-text-muted: #999999;
+    --color-bg: #ffffff;
+    --color-bg-light: #f5f9fb;
+    --color-bg-secondary: #e8f4f8;
+    --color-border: #e0e0e0;
+    --color-success: #4caf50;
+    --color-error: #f44336;
+    
+    --font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.15);
+    
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 30px;
+    
+    --transition-fast: 0.15s ease;
+    --transition-base: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition-fast);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    transition: all var(--transition-fast);
+}
+
+input {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ========================================
+   Типографика секций
+======================================== */
+.section-title {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 800;
+    text-align: center;
+    color: var(--color-text);
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    font-size: clamp(14px, 2.5vw, 18px);
+    color: var(--color-text-light);
+    text-align: center;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ========================================
+   Шапка
+======================================== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-sm);
+    padding: 12px 0;
+}
+
+.header__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.header__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--color-primary);
+}
+
+.header__logo-icon {
+    font-size: 28px;
+}
+
+.header__nav {
+    display: flex;
+    gap: 24px;
+}
+
+.header__link {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text);
+    padding: 8px 0;
+    position: relative;
+}
+
+.header__link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    transition: width var(--transition-base);
+}
+
+.header__link:hover {
+    color: var(--color-primary);
+}
+
+.header__link:hover::after {
+    width: 100%;
+}
+
+.header__phone {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--color-primary);
+    font-size: 16px;
+}
+
+.header__phone-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.header__phone:hover {
+    color: var(--color-primary-dark);
+}
+
+.header__burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 5px;
+}
+
+.header__burger span {
+    display: block;
+    width: 24px;
+    height: 3px;
+    background: var(--color-text);
+    border-radius: 2px;
+    transition: all var(--transition-base);
+}
+
+/* ========================================
+   Мобильное меню
+======================================== */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1001;
+    visibility: hidden;
+    opacity: 0;
+    transition: all var(--transition-base);
+}
+
+.mobile-menu.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.mobile-menu__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.mobile-menu__content {
+    position: absolute;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100%;
+    background: var(--color-bg);
+    padding: 60px 20px 20px;
+    transition: right var(--transition-base);
+}
+
+.mobile-menu.active .mobile-menu__content {
+    right: 0;
+}
+
+.mobile-menu__close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 32px;
+    color: var(--color-text-light);
+    line-height: 1;
+}
+
+.mobile-menu__close:hover {
+    color: var(--color-text);
+}
+
+.mobile-menu__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.mobile-menu__link {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--color-text);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* ========================================
+   Hero секция
+======================================== */
+.hero {
+    padding: 140px 0 80px;
+    background: linear-gradient(135deg, var(--color-bg-light) 0%, var(--color-bg-secondary) 100%);
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero__container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.hero__title {
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    color: var(--color-text);
+}
+
+.hero__title-accent {
+    color: var(--color-primary);
+    position: relative;
+}
+
+.hero__title-accent::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: var(--color-primary-light);
+    opacity: 0.3;
+    z-index: -1;
+}
+
+.hero__subtitle {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: var(--color-text-light);
+    margin-bottom: 32px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   Слайдер бутылей
+======================================== */
+.bottle-slider {
+    position: relative;
+    margin-bottom: 32px;
+}
+
+.bottle-slider__track {
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+.bottle-slider__slides {
+    display: flex;
+    transition: transform var(--transition-slow);
+}
+
+.bottle-slider__slide {
+    flex: 0 0 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bottle-slider__slide.active {
+    display: flex;
+    animation: slideFadeIn 0.5s ease;
+}
+
+@keyframes slideFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.bottle-slider__image {
+    width: 280px;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(135deg, #f0f8ff 0%, #e0f0f5 50%, #d0e8f0 100%);
+    padding: 30px;
+    position: relative;
+    box-shadow: 
+        inset 0 0 60px rgba(0, 150, 255, 0.1),
+        0 20px 60px rgba(0, 100, 200, 0.15);
+}
+
+/* 3D контейнер */
+.bottle-3d-container {
+    perspective: 1000px;
+    overflow: visible;
+}
+
+/* Картинка воды */
+.bottle-3d-image {
+    max-width: 240px;
+    max-height: 360px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.2));
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.4s ease;
+    animation: bottleFloat 3s ease-in-out infinite;
+}
+
+/* Эффект при наведении - приближение */
+.bottle-3d-container:hover .bottle-3d-image {
+    transform: scale(1.15);
+    filter: drop-shadow(0 40px 80px rgba(0, 100, 200, 0.4));
+    animation-play-state: paused;
+}
+
+/* Анимация покачивания */
+@keyframes bottleFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-8px) rotate(1deg);
+    }
+    50% {
+        transform: translateY(0) rotate(0deg);
+    }
+    75% {
+        transform: translateY(-5px) rotate(-1deg);
+    }
+}
+
+/* Визуализация бутылки */
+.bottle-visual {
+    position: relative;
+    width: 120px;
+    height: 240px;
+}
+
+.bottle-visual__body {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 180px;
+    background: linear-gradient(90deg, 
+        rgba(135, 206, 235, 0.4) 0%, 
+        rgba(224, 248, 255, 0.6) 30%, 
+        rgba(224, 248, 255, 0.6) 70%, 
+        rgba(135, 206, 235, 0.4) 100%);
+    border-radius: 10px 10px 40px 40px;
+    border: 3px solid rgba(70, 130, 180, 0.5);
+    overflow: hidden;
+}
+
+.bottle-visual__body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.3) 20%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(255, 255, 255, 0.3) 80%,
+        transparent 100%);
+}
+
+/* Горлышко бутылки */
+.bottle-visual__body::after {
+    content: '';
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 25px;
+    background: linear-gradient(90deg,
+        rgba(135, 206, 235, 0.5) 0%,
+        rgba(224, 248, 255, 0.7) 50%,
+        rgba(135, 206, 235, 0.5) 100%);
+    border: 3px solid rgba(70, 130, 180, 0.5);
+    border-bottom: none;
+    border-radius: 5px 5px 0 0;
+}
+
+.bottle-visual__cap {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 56px;
+    height: 20px;
+    background: linear-gradient(180deg, #1e88e5 0%, #1565c0 100%);
+    border-radius: 5px 5px 3px 3px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.bottle-visual__water {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 140px;
+    background: linear-gradient(180deg,
+        rgba(33, 150, 243, 0.6) 0%,
+        rgba(25, 118, 210, 0.8) 50%,
+        rgba(21, 101, 192, 0.9) 100%);
+    border-radius: 8px 8px 35px 35px;
+    animation: waterWave 3s ease-in-out infinite;
+}
+
+@keyframes waterWave {
+    0%, 100% {
+        transform: translateX(-50%) scaleY(1);
+    }
+    50% {
+        transform: translateX(-50%) scaleY(1.02);
+    }
+}
+
+.bottle-visual__label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 10;
+}
+
+.bottle-visual__label-text {
+    display: block;
+    font-size: 24px;
+    font-weight: 800;
+    color: #1565c0;
+    line-height: 1;
+}
+
+.bottle-visual__label-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #666;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Вид сбоку - уже */
+.bottle-visual--side .bottle-visual__body {
+    width: 60px;
+    border-radius: 5px 5px 30px 30px;
+}
+
+.bottle-visual--side .bottle-visual__body::before {
+    width: 60%;
+    left: 20%;
+}
+
+.bottle-visual--side .bottle-visual__body::after {
+    width: 30px;
+}
+
+.bottle-visual--side .bottle-visual__cap {
+    width: 36px;
+}
+
+.bottle-visual--side .bottle-visual__water {
+    width: 50px;
+    border-radius: 5px 5px 28px 28px;
+}
+
+.bottle-visual--side .bottle-visual__label--small {
+    padding: 6px 10px;
+}
+
+.bottle-visual--side .bottle-visual__label-text {
+    font-size: 16px;
+}
+
+/* Вид сзади */
+.bottle-visual--back .bottle-visual__label--back {
+    background: rgba(255, 255, 255, 0.7);
+    border: 2px dashed rgba(70, 130, 180, 0.5);
+}
+
+.bottle-visual--back .bottle-visual__label-text {
+    color: #5a6a7a;
+    font-size: 20px;
+}
+
+.bottle-visual--back .bottle-visual__label-sub {
+    color: #889;
+    font-size: 9px;
+}
+
+.bottle-slider__desc {
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.bottle-slider__btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-bg);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    transition: all var(--transition-fast);
+    z-index: 10;
+}
+
+.bottle-slider__btn:hover {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    box-shadow: var(--shadow-lg);
+}
+
+.bottle-slider__btn--prev {
+    left: 0;
+}
+
+.bottle-slider__btn--next {
+    right: 0;
+}
+
+.bottle-slider__btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+.bottle-slider__dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.bottle-slider__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-border);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.bottle-slider__dot.active {
+    background: var(--color-primary);
+    width: 30px;
+    border-radius: 5px;
+}
+
+/* ========================================
+   Счётчик бутылей
+======================================== */
+.bottle-counter {
+    background: var(--color-bg);
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.bottle-counter__label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-light);
+}
+
+.bottle-counter__controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.bottle-counter__btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--color-bg-light);
+    border: 2px solid var(--color-border);
+    font-size: 28px;
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+}
+
+.bottle-counter__btn:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-bg);
+}
+
+.bottle-counter__btn:active {
+    transform: scale(0.95);
+}
+
+.bottle-counter__value {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--color-text);
+    min-width: 60px;
+    text-align: center;
+}
+
+.bottle-counter__total {
+    font-size: 18px;
+    color: var(--color-text-light);
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+}
+
+.bottle-counter__total span {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/* ========================================
+   Форма заказа
+======================================== */
+.hero__form-wrapper {
+    position: relative;
+}
+
+.order-form {
+    background: var(--color-bg);
+    border-radius: var(--radius-xl);
+    padding: 40px;
+    box-shadow: var(--shadow-xl);
+    position: relative;
+}
+
+.order-form::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    border-radius: 2px;
+}
+
+.order-form__header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.order-form__title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--color-text);
+    margin-bottom: 8px;
+}
+
+.order-form__subtitle {
+    font-size: 14px;
+    color: var(--color-text-light);
+}
+
+/* Визуальный телефон */
+.order-form__phone-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--color-bg-light) 0%, var(--color-bg-secondary) 100%);
+    border-radius: var(--radius-md);
+}
+
+.order-form__phone-image {
+    width: 120px;
+    height: auto;
+    margin-bottom: 12px;
+    transition: transform var(--transition-fast);
+}
+
+.order-form__phone-fallback {
+    display: none;
+    width: 100px;
+    height: 100px;
+    margin-bottom: 12px;
+    align-items: center;
+    justify-content: center;
+}
+
+.order-form__phone-fallback svg {
+    width: 100%;
+    height: 100%;
+}
+
+.order-form__phone-visual.shake .order-form__phone-image,
+.order-form__phone-visual.shake .order-form__phone-fallback {
+    animation: phoneShake 0.5s ease-in-out;
+}
+
+@keyframes phoneShake {
+    0%, 100% { transform: rotate(0deg); }
+    10%, 30%, 50%, 70%, 90% { transform: rotate(-5deg); }
+    20%, 40%, 60%, 80% { transform: rotate(5deg); }
+}
+
+.order-form__phone-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-primary);
+    min-height: 28px;
+}
+
+.order-form__phone-number.highlight {
+    animation: numberPulse 0.3s ease-in-out;
+}
+
+@keyframes numberPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); color: var(--color-accent); }
+}
+
+/* Поля формы */
+.order-form__form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.order-form__group {
+    position: relative;
+}
+
+/* Подсказки адресов */
+.address-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    max-height: 250px;
+    overflow-y: auto;
+    z-index: 100;
+    display: none;
+    margin-top: 4px;
+}
+
+.address-suggestions.active {
+    display: block;
+}
+
+.address-suggestion-item {
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--color-text);
+}
+
+.address-suggestion-item:hover {
+    background: var(--color-bg-light);
+}
+
+.address-suggestion-item:first-child {
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.address-suggestion-item:last-child {
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+
+.address-suggestion-item svg {
+    width: 18px;
+    height: 18px;
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.order-form__input {
+    width: 100%;
+    padding: 16px 16px 16px 16px;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    color: var(--color-text);
+    background: var(--color-bg);
+    transition: all var(--transition-fast);
+    outline: none;
+}
+
+.order-form__input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(2, 136, 209, 0.1);
+}
+
+.order-form__input:not(:placeholder-shown) + .order-form__label,
+.order-form__input:focus + .order-form__label {
+    top: -10px;
+    left: 12px;
+    font-size: 12px;
+    padding: 0 6px;
+    background: var(--color-bg);
+    color: var(--color-primary);
+}
+
+.order-form__label {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: var(--color-text-muted);
+    pointer-events: none;
+    transition: all var(--transition-fast);
+    background: transparent;
+}
+
+.order-form__phone-hint {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    margin-top: 6px;
+    display: none;
+}
+
+.order-form__input:not(:placeholder-shown) ~ .order-form__phone-hint {
+    display: block;
+}
+
+/* Информация о бутылях в форме */
+.order-form__bottles-info {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px;
+    background: var(--color-bg-light);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    color: var(--color-text-light);
+}
+
+.order-form__bottles-info strong {
+    color: var(--color-primary);
+}
+
+/* Кнопка отправки */
+.order-form__submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px 32px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: var(--color-bg);
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-fast);
+}
+
+.order-form__submit:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.order-form__submit:active {
+    transform: translateY(0);
+}
+
+.order-form__submit svg {
+    width: 24px;
+    height: 24px;
+}
+
+.order-form__privacy {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    text-align: center;
+    line-height: 1.5;
+}
+
+.order-form__link {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.order-form__link:hover {
+    color: var(--color-primary-dark);
+}
+
+/* Преимущества */
+.order-form__benefits {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.order-form__benefit {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--color-text-light);
+}
+
+.order-form__benefit svg {
+    width: 20px;
+    height: 20px;
+    color: var(--color-success);
+    flex-shrink: 0;
+}
+
+/* ========================================
+   Декоративные элементы
+======================================== */
+.hero__decoration {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.5;
+    z-index: 0;
+}
+
+.hero__decoration--1 {
+    width: 300px;
+    height: 300px;
+    background: var(--color-primary-light);
+    top: -100px;
+    right: -100px;
+}
+
+.hero__decoration--2 {
+    width: 200px;
+    height: 200px;
+    background: var(--color-secondary);
+    bottom: 10%;
+    left: -50px;
+    opacity: 0.3;
+}
+
+.hero__decoration--3 {
+    width: 150px;
+    height: 150px;
+    background: var(--color-primary);
+    top: 50%;
+    right: 10%;
+    opacity: 0.2;
+}
+
+/* ========================================
+   Галерея сертификатов
+======================================== */
+.gallery {
+    padding: 80px 0;
+    background: var(--color-bg);
+}
+
+.certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.certificate-card {
+    background: var(--color-bg);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+}
+
+.certificate-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+}
+
+.certificate-card__image {
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg-light);
+    padding: 20px;
+}
+
+.certificate-card__image svg {
+    width: 100%;
+    height: 100%;
+}
+
+.certificate-card__title {
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--color-text);
+    background: var(--color-bg);
+}
+
+/* ========================================
+   Как сделать заказ
+======================================= */
+.how-to-order {
+    padding: 80px 0;
+    background: linear-gradient(135deg, var(--color-bg-light) 0%, var(--color-bg-secondary) 100%);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.step-card {
+    background: var(--color-bg);
+    padding: 40px 30px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    position: relative;
+}
+
+.step-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+}
+
+.step-card__number {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+    color: var(--color-bg);
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-card__icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, var(--color-bg-light) 0%, var(--color-bg-secondary) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-card__icon svg {
+    width: 40px;
+    height: 40px;
+    color: var(--color-primary);
+}
+
+.step-card__title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 12px;
+}
+
+.step-card__text {
+    font-size: 14px;
+    color: var(--color-text-light);
+    line-height: 1.6;
+}
+
+/* ========================================
+   FAQ
+======================================== */
+.faq {
+    padding: 80px 0;
+    background: var(--color-bg);
+}
+
+.faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.faq-item:last-child {
+    border-bottom: none;
+}
+
+.faq-item__header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 0;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.faq-item__header:hover {
+    color: var(--color-primary);
+}
+
+.faq-item__question {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-text);
+    flex: 1;
+    padding-right: 20px;
+}
+
+.faq-item__icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    transition: transform var(--transition-base);
+}
+
+.faq-item__icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.faq-item.active .faq-item__icon {
+    transform: rotate(180deg);
+}
+
+.faq-item__content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-base);
+}
+
+.faq-item.active .faq-item__content {
+    max-height: 300px;
+}
+
+.faq-item__content p {
+    padding-bottom: 24px;
+    font-size: 16px;
+    color: var(--color-text-light);
+    line-height: 1.7;
+}
+
+/* ========================================
+   Футер
+======================================== */
+.footer {
+    background: linear-gradient(135deg, #1a237e 0%, #0d47a1 100%);
+    color: var(--color-bg);
+    padding: 60px 0 30px;
+}
+
+.footer__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.footer__logo-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-bg);
+    transition: opacity var(--transition-fast);
+}
+
+.footer__logo-link:hover {
+    opacity: 0.8;
+}
+
+.footer__logo-icon {
+    font-size: 32px;
+}
+
+.footer__description {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 24px;
+    line-height: 1.7;
+}
+
+.footer__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.footer__contact {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.footer__contact svg {
+    width: 20px;
+    height: 20px;
+    color: var(--color-primary-light);
+    flex-shrink: 0;
+}
+
+.footer__contact a:hover {
+    color: var(--color-primary-light);
+}
+
+.footer__socials {
+    display: flex;
+    gap: 12px;
+}
+
+.footer__social {
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-bg);
+    transition: all var(--transition-fast);
+}
+
+.footer__social:hover {
+    background: var(--color-primary);
+    transform: translateY(-3px);
+}
+
+.footer__social svg {
+    width: 22px;
+    height: 22px;
+}
+
+.footer__map-wrapper {
+    height: 300px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.map-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.map-placeholder svg {
+    width: 100%;
+    height: 100%;
+}
+
+.footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.footer__bottom p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.footer__links {
+    display: flex;
+    gap: 24px;
+}
+
+.footer__links a {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+    transition: color var(--transition-fast);
+}
+
+.footer__links a:hover {
+    color: var(--color-primary-light);
+}
+
+/* ========================================
+   Модальное окно
+======================================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: all var(--transition-base);
+}
+
+.modal.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.modal__content {
+    position: relative;
+    background: var(--color-bg);
+    padding: 60px 40px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    max-width: 400px;
+    margin: 20px;
+    transform: scale(0.9);
+    transition: transform var(--transition-base);
+    box-shadow: var(--shadow-xl);
+}
+
+.modal.active .modal__content {
+    transform: scale(1);
+}
+
+.modal__close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 32px;
+    height: 32px;
+    font-size: 24px;
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast);
+}
+
+.modal__close:hover {
+    color: var(--color-text);
+}
+
+.modal__icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 24px;
+    background: linear-gradient(135deg, var(--color-success) 0%, #43a047 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: modalIconPulse 0.6s ease-out;
+}
+
+@keyframes modalIconPulse {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.modal__icon svg {
+    width: 40px;
+    height: 40px;
+    color: var(--color-bg);
+}
+
+.modal__title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 12px;
+}
+
+.modal__text {
+    font-size: 16px;
+    color: var(--color-text-light);
+    line-height: 1.6;
+}
+
+/* ========================================
+   Адаптивность
+======================================== */
+@media (max-width: 992px) {
+    .hero__container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .hero {
+        padding: 120px 0 60px;
+        min-height: auto;
+    }
+    
+    .hero__form-wrapper {
+        max-width: 480px;
+        margin: 0 auto;
+    }
+    
+    .footer__grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer__map {
+        order: -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .header__nav {
+        display: none;
+    }
+    
+    .header__phone {
+        display: none;
+    }
+    
+    .header__burger {
+        display: flex;
+    }
+    
+    .header__burger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    
+    .header__burger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .header__burger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+    
+    .bottle-slider__btn {
+        display: none;
+    }
+    
+    .bottle-slider__image {
+        width: 220px;
+        height: 340px;
+    }
+    
+    .bottle-3d-image {
+        max-width: 180px;
+        max-height: 280px;
+    }
+    
+    .order-form {
+        padding: 30px 20px;
+    }
+    
+    .order-form__phone-image {
+        width: 100px;
+    }
+    
+    .order-form__phone-fallback {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .certificates-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .step-card {
+        padding: 30px 20px;
+    }
+    
+    .faq-item__question {
+        font-size: 16px;
+    }
+    
+    .footer__bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .footer__links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+    
+    .hero__title {
+        font-size: 28px;
+    }
+    
+    .hero__subtitle {
+        font-size: 15px;
+    }
+    
+    .bottle-slider__image {
+        width: 140px;
+        height: 220px;
+    }
+    
+    .bottle-counter {
+        padding: 20px;
+    }
+    
+    .bottle-counter__controls {
+        justify-content: center;
+    }
+    
+    .bottle-counter__btn {
+        width: 42px;
+        height: 42px;
+    }
+    
+    .bottle-counter__value {
+        font-size: 36px;
+    }
+    
+    .bottle-counter__total {
+        font-size: 16px;
+        text-align: center;
+    }
+    
+    .bottle-counter__total span {
+        font-size: 24px;
+    }
+    
+    .order-form__title {
+        font-size: 24px;
+    }
+    
+    .order-form__submit {
+        font-size: 16px;
+        padding: 16px 24px;
+    }
+    
+    .order-form__bottles-info {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+    
+    .certificates-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .section-title {
+        font-size: 26px;
+    }
+    
+    .section-subtitle {
+        font-size: 15px;
+    }
+    
+    .modal__content {
+        padding: 40px 20px;
+        margin: 16px;
+    }
+}
+
+/* ========================================
+   Анимации при скролле
+======================================== */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================================
+   Утилиты
+======================================== */
+.text-center {
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
